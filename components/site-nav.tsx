@@ -96,8 +96,18 @@ export const SiteNav = () => {
                 href={`#${section.id}`}
                 className={active === section.id ? "is-active" : undefined}
                 aria-current={active === section.id ? "true" : undefined}
+                // The full name stays the link's accessible name even while
+                // the short one is what is on screen.
+                aria-label={section.short ? section.label : undefined}
               >
-                {section.label}
+                {section.short ? (
+                  <>
+                    <span className="label-full">{section.label}</span>
+                    <span className="label-short">{section.short}</span>
+                  </>
+                ) : (
+                  section.label
+                )}
               </a>
             </li>
           ))}

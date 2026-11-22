@@ -2,7 +2,9 @@ import { Fragment } from "react";
 import Image from "next/image";
 import { ossWork } from "@/lib/oss-data";
 import { projects } from "@/lib/projects-data";
-import { posts } from "@/lib/blog-data";
+import Link from "next/link";
+import { getPosts } from "@/lib/posts";
+import { PostList } from "@/components/post-list";
 import { ContactForm } from "@/components/contact-form";
 import { InstancingDemo } from "@/components/instancing-demo";
 import { SiteNav } from "@/components/site-nav";
@@ -78,7 +80,9 @@ const currently = [
   "going deeper on LLMs, machine learning and the engineering around AI systems",
 ];
 
-export default function HomePage() {
+export default async function HomePage() {
+  const posts = await getPosts();
+
   return (
     <>
       <SiteNav />
@@ -114,13 +118,12 @@ export default function HomePage() {
               to fill it, so a replacement photo of any shape stays
               undistorted. */}
           <Image
-            src="/portrait.jpg"
+            src="/pfp.jpg"
             width={240}
             height={181}
             alt="Akshat Patil"
             priority
           />
-          <p>Akshat Patil, 2026.</p>
         </div>
 
         <div className="bio-text">
@@ -141,11 +144,12 @@ export default function HomePage() {
             WebGPU instancing API for p5.strands that shipped in p5.js 2.4.
             I&apos;m now an org member, a 2026 Processing Foundation software
             grantee, and Developer in Residence for the 2.6 release, working on
-            shapes and colors performance. I also build{" "}
+            shapes and colors performance. I also maintain{" "}
             <a href="https://parostudios.in" {...external}>
               Paro Studio
             </a>
-            .
+            , which is part of Mintlify&apos;s open source program, and
+            I&apos;m in Anthropic&apos;s Claude for Open Source program.
           </p>
 
           <p>
@@ -209,7 +213,7 @@ export default function HomePage() {
         <div key={work.project}>
           <h3>
             <a href={work.link} {...external}>
-              {work.project} / {work.org}
+              {work.org ? `${work.project} / ${work.org}` : work.project}
             </a>
           </h3>
           <p className="meta">
@@ -219,13 +223,15 @@ export default function HomePage() {
           {/* Only the p5.js entry: the demo is evidence for that specific
               claim, not decoration for the section. */}
           {work.project === "p5.js" && <InstancingDemo />}
-          <div className="chips">
-            {work.tags.map((tag) => (
-              <span className="a" key={tag}>
-                {tag}
-              </span>
-            ))}
-          </div>
+          {work.tags.length > 0 && (
+            <div className="chips">
+              {work.tags.map((tag) => (
+                <span className="a" key={tag}>
+                  {tag}
+                </span>
+              ))}
+            </div>
+          )}
         </div>
       ))}
 
@@ -293,26 +299,12 @@ export default function HomePage() {
 
       <h2 id="writing">Writing</h2>
 
-      {posts.map((post) => (
-        <div key={post.title}>
-          <h3>
-            <a href={post.url} {...external}>
-              {post.title}
-            </a>
-          </h3>
-          <p className="meta">
-            {post.publication} &middot; {post.date}
-          </p>
-          <p>{post.description}</p>
-          <div className="chips">
-            {post.tags.map((tag) => (
-              <span className="a" key={tag}>
-                {tag}
-              </span>
-            ))}
-          </div>
-        </div>
-      ))}
+      <p className="more">
+        <Link href="/blog">All writing &rarr;</Link>
+      </p>
+
+      {/* The latest few only; /blog has the rest. */}
+      <PostList posts={posts.slice(0, 3)} />
 
       <h2 id="toolkit">Toolkit</h2>
 

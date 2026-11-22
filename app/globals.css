@@ -97,8 +97,9 @@ body {
   padding: 20px;
   background: var(--page);
   color: var(--ink);
-  font-family: var(--font-quicksand), "Quicksand", ui-sans-serif, system-ui,
-    sans-serif;
+  /* One face for the whole site. Verdana ships with Windows and macOS;
+     Geneva, Tahoma and the generic sans cover everything else. */
+  font-family: Verdana, Geneva, Tahoma, sans-serif;
   -webkit-font-smoothing: antialiased;
 }
 
@@ -112,10 +113,12 @@ p {
   margin-bottom: 16px;
 }
 
+/* Verdana sets large for its size, so 14px here reads like the 16px the
+   old face had, and it needs more line spacing than that face did. */
 body p,
 li {
-  font-size: 16px;
-  line-height: 19px;
+  font-size: 14px;
+  line-height: 1.55;
 }
 
 strong {
@@ -165,9 +168,7 @@ hr {
 /* ---------------------------------------------------------------
    Headings
    --------------------------------------------------------------- */
-/* One serif across every heading level, the way the samworks reference does
-   it. Archivo stays on the toggle, buttons and toolkit labels, which are UI
-   rather than headings.
+/* Headings keep the serif; everything else on the site is Verdana.
 
    The family ships weight 400 and nothing else, so no heading may ask for
    700: the browser answers a missing weight by smearing the glyphs into a
@@ -195,14 +196,13 @@ h1 {
      is a display face, so it takes the extra size without shouting. */
   font-size: 62px;
   line-height: 1.05;
-  /* A serif already carries its own rhythm through the serifs themselves.
-     The 2px this had for Anton reads as broken-apart at these letterforms. */
+  /* A serif already carries its own rhythm through the serifs themselves. */
   letter-spacing: 0.5px;
   margin-top: 60px;
   margin-bottom: 28px;
   color: var(--head-2);
-  /* Thinner than the 1.5px a condensed sans wanted: this face has hairlines,
-     and a heavy stroke swallows them until the letters lose their shape. */
+  /* Thin: this face has hairlines, and a heavy stroke swallows them until
+     the letters lose their shape. */
   -webkit-text-stroke-width: 1.1px;
   -webkit-text-stroke-color: var(--ink-strong);
   -webkit-text-fill-color: var(--page);
@@ -305,7 +305,7 @@ h1.masthead {
    --------------------------------------------------------------- */
 .rail,
 .topnav {
-  font-family: var(--font-archivo), "Archivo", Helvetica, Arial, sans-serif;
+  font-family: inherit;
 }
 
 .rail ul,
@@ -399,18 +399,37 @@ h1.masthead {
   border-bottom: 1px solid var(--line);
 }
 
+/* Wraps rather than scrolling sideways: a sideways scroll hid most of the
+   sections on a phone, with nothing to say they were there. Short labels
+   (below) keep it to one row on most phones; the narrowest get two. */
 .topnav ul {
   display: flex;
-  gap: 14px;
+  flex-wrap: wrap;
+  gap: 2px 14px;
   flex: 1;
-  overflow-x: auto;
-  /* The bar is narrow by definition; let the links scroll rather than wrap
-     it onto a second line. */
-  scrollbar-width: none;
 }
 
-.topnav ul::-webkit-scrollbar {
+.label-short {
   display: none;
+}
+
+@media screen and (max-width: 600px) {
+  .topnav {
+    padding-left: 16px;
+    padding-right: 52px;
+  }
+
+  .topnav ul {
+    gap: 2px 9px;
+  }
+
+  .topnav .label-full {
+    display: none;
+  }
+
+  .topnav .label-short {
+    display: inline;
+  }
 }
 
 .topnav li {
@@ -433,6 +452,16 @@ h1.masthead {
   border-bottom-color: var(--head-2);
 }
 
+/* While the top bar is showing, the toggle sits inside it, centred: at its
+   desktop offset it hung half below the bar's bottom border. The bar is about
+   38px tall and the toggle 30px, hence 4px. Pages without the bar (the blog,
+   404) keep the desktop offset, which lines up with their own first line. */
+@media screen and (max-width: 1199px) {
+  body:has(.topnav) .theme-toggle {
+    top: 4px;
+  }
+}
+
 @media screen and (min-width: 1200px) {
   /* Column layout with the rows right-aligned: the list shrinks to its widest
      label, every row fills that width, and so every dot lands on the same x. */
@@ -450,7 +479,8 @@ h1.masthead {
 /* Anchors land under the sticky bar without this. Harmless on the rail
    layout, where nothing overlaps the top of the page. */
 h2[id] {
-  scroll-margin-top: 56px;
+  /* Clears the bar even when it wraps to two rows on a narrow phone. */
+  scroll-margin-top: 76px;
 }
 
 html {
@@ -573,8 +603,7 @@ html {
    at 3.25:1 was quietly doing. --head-2 and --head-3 exist so that ordering
    can be checked in one place per theme. */
 h2 {
-  /* Up from 26px. At weight 400 a serif reads lighter than Archivo's bold
-     did, so the level needs the size back to hold its place. */
+  /* At weight 400 a serif reads light, so the level needs the size. */
   font-size: 31px;
   line-height: 1.15;
   margin-top: 44px;
@@ -590,7 +619,10 @@ h3 {
   color: var(--head-3);
 }
 
+/* font-weight: inherit undoes the global bold on links. The heading serif has
+   no bold, so a linked title would otherwise get a browser-made faux bold. */
 h3 a {
+  font-weight: inherit;
   color: var(--head-3);
   text-decoration: none;
 }
@@ -675,13 +707,6 @@ h3 a:hover {
   border-radius: 4px;
 }
 
-.blurb p {
-  font-size: 12px;
-  line-height: 15px;
-  margin-top: 8px;
-  margin-bottom: 0;
-}
-
 /* ---------------------------------------------------------------
    Project cards
    A two-column grid of bordered cards, each led by a screenshot.
@@ -735,7 +760,7 @@ h3 a:hover {
 }
 
 .card p {
-  font-size: 15px;
+  font-size: 14px;
   /* Looser than the body rule: these lines are short, and 19px leading on a
      narrow measure reads cramped. */
   line-height: 20px;
@@ -791,7 +816,7 @@ h3 a:hover {
   align-items: center;
   gap: 5px;
   flex: none;
-  font-family: var(--font-archivo), "Archivo", Helvetica, Arial, sans-serif;
+  font-family: inherit;
   font-size: 11px;
   font-weight: 700;
   letter-spacing: 0.04em;
@@ -850,7 +875,7 @@ h3 a:hover {
 }
 
 .kit-label {
-  font-family: var(--font-archivo), "Archivo", Helvetica, Arial, sans-serif;
+  font-family: inherit;
   font-weight: 700;
   color: var(--head-3);
   font-size: 14px;
@@ -906,8 +931,8 @@ textarea:focus-visible {
 }
 
 button {
-  font-family: var(--font-archivo), "Archivo", Helvetica, Arial, sans-serif;
-  font-size: 16px;
+  font-family: inherit;
+  font-size: 14px;
   font-weight: 700;
   padding: 8px 18px;
   background: var(--chip);
@@ -1048,4 +1073,193 @@ button[disabled] {
   .kit .chips {
     margin-bottom: 10px;
   }
+}
+
+/* ---------------------------------------------------------------
+   Writing (/blog and every post)
+   Deliberately plain, in the manner of an old-web essay page: one
+   small Verdana size, a narrow column, near-black text, plain
+   underlined links, no chips or rules. The index is titles only.
+   Everything sits under .essay so none of it leaks into the home
+   page, which keeps its own look.
+   ---------------------------------------------------------------- */
+.essay {
+  --essay-ink: #000000;
+  max-width: 460px;
+  margin-top: 8px;
+  color: var(--essay-ink);
+}
+
+/* Off-white rather than pure white: at this size and density pure white on
+   the dark page glares. Mirrors the two ways the site picks a dark theme. */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .essay {
+    --essay-ink: #d4d1d4;
+  }
+}
+
+:root[data-theme="dark"] .essay {
+  --essay-ink: #d4d1d4;
+}
+
+.essay p,
+.essay li {
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.essay p {
+  margin-bottom: 14px;
+}
+
+.essay a {
+  font-weight: normal;
+  color: var(--link);
+}
+
+.essay a:visited {
+  color: var(--visited);
+}
+
+/* Every heading in this section is the body face at body-ish size, bold where
+   it needs to stand out. The serif display headings belong to the home page. */
+.essay h1,
+.essay h2,
+.essay h3 {
+  font-family: inherit;
+  color: var(--essay-ink);
+  -webkit-text-stroke-width: 0;
+  -webkit-text-fill-color: currentColor;
+  letter-spacing: 0;
+}
+
+.essay strong {
+  color: inherit;
+}
+
+.essay-nav {
+  margin: 4px 0 22px;
+}
+
+/* The way home reads as the site's name, not as a link: plain text, with an
+   underline only on hover so it still announces itself as clickable. */
+.essay-nav a,
+.essay-nav a:visited {
+  font-size: 12px;
+  color: var(--essay-ink);
+  text-decoration: none;
+}
+
+.essay-nav a:hover {
+  text-decoration: underline;
+}
+
+/* Index */
+.essay-index-title {
+  font-size: 15px;
+  font-weight: bold;
+  margin: 0 0 12px;
+}
+
+.essay-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.essay-list li {
+  margin-bottom: 8px;
+}
+
+.essay-list .elsewhere {
+  font-size: 11px;
+  color: var(--ink-soft);
+}
+
+/* A post */
+.essay-title {
+  font-size: 15px;
+  font-weight: bold;
+  line-height: 1.4;
+  margin: 0 0 6px;
+}
+
+.essay-date {
+  font-size: 13px;
+  margin-bottom: 26px;
+}
+
+.essay-body h2,
+.essay-body h3 {
+  font-size: 13px;
+  font-weight: bold;
+  line-height: 1.6;
+  margin: 26px 0 8px;
+}
+
+.essay-body ul,
+.essay-body ol {
+  margin: 0 0 14px;
+  padding-left: 22px;
+}
+
+.essay-body ul {
+  list-style-type: disc;
+}
+
+/* Tailwind's preflight strips list markers. */
+.essay-body ol {
+  list-style-type: decimal;
+}
+
+.essay-body blockquote {
+  margin: 0 0 14px;
+  padding-left: 18px;
+}
+
+.essay-body code {
+  font-family: ui-monospace, Menlo, Consolas, monospace;
+  font-size: 12px;
+}
+
+.essay-body pre {
+  margin: 0 0 14px;
+  overflow-x: auto;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.essay-body img {
+  max-width: 100%;
+  height: auto;
+  margin: 6px 0 14px;
+}
+
+.essay-body hr {
+  margin: 26px 0;
+  border: 0;
+  border-top: 1px solid var(--line);
+}
+
+.essay-foot {
+  margin-top: 36px;
+}
+
+.draft {
+  color: var(--accent);
+}
+
+/* "All writing →", directly under the home page's Writing heading. */
+.more {
+  margin: -4px 0 0;
+  font-size: 14px;
+}
+
+.more a {
+  color: var(--head-3);
+  text-decoration: none;
+}
+
+.more a:hover {
+  text-decoration: underline;
 }

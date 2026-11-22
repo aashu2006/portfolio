@@ -7,14 +7,16 @@
 export interface Section {
   id: string;
   label: string;
+  /** Shown instead of `label` in the top bar on phone-width screens. */
+  short?: string;
 }
 
 export const sections: Section[] = [
   { id: "bio", label: "Bio" },
-  { id: "currently", label: "Currently" },
+  { id: "currently", label: "Currently", short: "Now" },
   { id: "work", label: "Work" },
   { id: "projects", label: "Projects" },
-  { id: "writing", label: "Writing" },
-  { id: "toolkit", label: "Toolkit" },
-  { id: "contact", label: "Get in Touch" },
+  { id: "writing", label: "Writing", short: "Blog" },
+  { id: "toolkit", label: "Toolkit", short: "Tools" },
+  { id: "contact", label: "Get in Touch", short: "Contact" },
 ];

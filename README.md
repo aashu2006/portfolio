@@ -1,8 +1,8 @@
 # portfolio
 
-Personal site for Akshat Patil. One static page, deliberately plain: a single
-900px column, hand-written CSS, no client-side routing and no framework UI
-beyond the contact form.
+Personal site for Akshat Patil, live at https://www.akshatpatil.me. A single
+900px home page plus a blog, deliberately plain: hand-written CSS, no UI
+framework, everything prerendered at build time.
 
 ## Running it
 
@@ -23,18 +23,65 @@ npm run lint    # eslint
 
 | Path | What lives there |
 | --- | --- |
-| `app/page.tsx` | The entire page. Every section is here. |
+| `app/page.tsx` | The home page. Every section is here. |
+| `app/blog/` | The blog: `page.tsx` is the index, `[slug]/page.tsx` a post, `layout.tsx` their shared chrome. |
 | `app/globals.css` | The whole theme. Plain CSS, no utility classes. |
-| `app/layout.tsx` | Fonts and metadata. |
+| `app/layout.tsx` | The heading font and site-wide metadata. |
+| `content/blog/` | Blog posts, one `.mdx` file each. See [Blog](#blog). |
 | `components/contact-form.tsx` | Client component: the Get in Touch form. |
 | `components/instancing-demo.tsx` | Client component: the three.js forest. |
 | `components/theme-toggle.tsx` | Client component: the light/dark switch. |
 | `components/site-nav.tsx` | Client component: the section nav, both shapes. |
 | `lib/sections.ts` | Section ids and labels. Must match the `h2` ids. |
-| `lib/*-data.ts` | Content for the open source, projects, and writing sections. |
+| `components/post-list.tsx` | The post list in the home page's Writing section. |
+| `lib/*-data.ts` | Content for the open source and projects sections, plus posts published elsewhere (`blog-data.ts`). |
+| `lib/posts.ts` | Reads `content/blog`, merges in external posts, sorts them. |
+| `lib/site.ts` | The site's public URL and the share-card image. |
+| `mdx-components.tsx` | Required by `@next/mdx`. Makes links in posts open external sites in a new tab. |
 
-To change what the page says, edit the `lib` data files. To change how it
-looks, edit `globals.css`. The section order lives in `app/page.tsx`.
+To change what the home page says, edit the `lib` data files. To change how
+it looks, edit `globals.css`. The section order lives in `app/page.tsx`. To
+write, add a file to `content/blog`.
+
+## Blog
+
+Posts are MDX files in `content/blog/`. The file name is the URL:
+`my-post.mdx` is published at `/blog/my-post`. Each starts with a metadata
+block, then the post in plain markdown:
+
+```mdx
+export const metadata = {
+  title: "My post",
+  date: "2026-11-22",          // YYYY-MM-DD
+  description: "One or two sentences. Used in lists and on share cards.",
+  tags: ["p5.js"],
+  draft: true,                 // optional
+};
+
+First paragraph. Leave a blank line between paragraphs.
+```
+
+- **Drafts.** `draft: true` keeps a post off the live site. Under `npm run dev`
+  it still appears, labelled, so it can be read in place while writing.
+- **Images** go in `public/blog/` and are referenced as `/blog/name.png`.
+- **Components.** Being MDX, a post can import from the site, for example
+  `import { InstancingDemo } from "@/components/instancing-demo"`.
+- **`{` and `<` in prose** are read as code by MDX. Escape them as `\{` and
+  `\<`.
+- **Posts published elsewhere** (Medium, a foundation blog) go in
+  `lib/blog-data.ts` instead. They sit in the same list and link out.
+
+Every post is prerendered by `generateStaticParams`, and `dynamicParams` is
+off, so an unknown slug is a 404 rather than a runtime render.
+
+**The blog has its own look.** `/blog` and every post sit inside `.essay` in
+`globals.css`: one small Verdana size, a 460px column, plain underlined links,
+no chips. The index is titles only. None of it leaks into the home page.
+
+**Share cards.** A page that sets its own `openGraph` replaces the root
+layout's instead of merging with it, so every such page lists `shareImage`
+from `lib/site.ts` again. Drop it and that page's card goes out with no
+picture.
 
 ## Contact form
 
@@ -103,10 +150,15 @@ A few rules in `globals.css` are load-bearing and easy to break by accident:
   alone inverts the hierarchy, so keep `h2` above `h3` in contrast. Dark mode
   holds the same order at 16.7:1 and 9.3:1. The levels have their own tokens,
   `--head-2` and `--head-3`, so that ordering lives in one place per theme.
-- **Body copy is 16px on a 900px measure**, which is a long line. The leading
-  is set wider than the headings to compensate.
-- **`.blurb`** floats an image left and lets text wrap around it. Headings set
-  `clear: both` so the next section never rides up alongside one.
+- **Two typefaces.** Body text, labels and buttons are Verdana, a system font,
+  so nothing is downloaded for them; Android and Linux, which lack it, fall
+  back to a plain sans. Headings are Instrument Serif, the one web font. It
+  ships a single weight, so nothing may make a heading bold: the browser would
+  fake it and smudge the hairlines. That is why `h3 a` resets the bold every
+  link otherwise gets.
+- **Body copy is 14px with 1.55 leading.** Verdana sets large for its size,
+  so 14px reads like 16px in most faces. The contact form's inputs stay at
+  16px, because iOS zooms the page when focusing a smaller input.
 
 ## Project cards
 
@@ -243,5 +295,9 @@ to watch for. Check contrast in both themes: `h2` must stay above `h3`.
 
 ## Deploying
 
-Deploys to Vercel from `main`. Set `NEXT_PUBLIC_WEB3FORMS_KEY` in the project's
-environment variables before the first deploy.
+Deploys to Vercel from `main`, served at `www.akshatpatil.me` (the bare domain
+redirects there). Set `NEXT_PUBLIC_WEB3FORMS_KEY` in the project's environment
+variables before the first deploy.
+
+The public URL lives in `lib/site.ts` as `SITE_URL`. Share cards and search
+engines are given that address, so change it there if the domain ever moves.

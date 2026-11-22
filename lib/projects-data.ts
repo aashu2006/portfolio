@@ -49,7 +49,7 @@ export const projects: Project[] = [
   {
     title: "Paro Studio",
     description:
-      "Premium design prompts. See the image, copy the prompt.",
+      "Premium design prompts. See the image, copy the prompt. Open source with 10+ contributors, and part of Mintlify's OSS program '26.",
     githubLink: "https://github.com/paro-studio/web",
     liveLink: "https://parostudios.in",
     techStack: ["React", "TypeScript", "Vite", "Supabase", "TailwindCSS"],
