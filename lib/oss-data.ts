@@ -1,4 +1,4 @@
-export interface OSSWork {
+export interface WorkEntry {
   /** Shown after the project as "project / org". Omit for a company. */
   org?: string;
   project: string;
@@ -9,7 +9,7 @@ export interface OSSWork {
   tags: string[];
 }
 
-export const ossWork: OSSWork[] = [
+export const jobs: WorkEntry[] = [
   {
     project: "StayIn",
     role: "Full Stack Developer Intern",
@@ -25,8 +25,8 @@ export const ossWork: OSSWork[] = [
     role: "Developer in Residence (p5.js 2.6), Software Grantee 2026, Org Member",
     period: "since Dec 2025",
     description:
-      "Designed and implemented the instances(n).model() API and instanceIndex system for WebGPU instanced rendering, shipped in p5.js 2.4. Also shipped GPU-to-CPU storage-buffer reads, buffer updates and automatic compute dispatch. 40+ merged PRs across core, the web editor and the website. Now Developer in Residence for the 2.6 release, working on shapes and colors performance.",
+      "I’ve had 40+ pull requests merged across p5.js, its web editor and its website. For p5.js 2.4, I built the WebGPU instancing API so one draw call can render many copies of a model. For 2.6, I’m profiling how p5.js draws shapes and handles color.",
     link: "https://github.com/processing/p5.js",
-    tags: ["WebGL", "WebGPU", "JavaScript", "Open Source"],
+    tags: ["WebGL", "WebGPU", "JavaScript"],
   },
 ];

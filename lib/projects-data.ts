@@ -2,6 +2,7 @@ export interface Project {
   title: string;
   description: string;
   githubLink: string;
+  pypiLink?: string;
   techStack: string[];
   /**
    * Path under `public/` to a screenshot. Optional: an entry without one
@@ -21,13 +22,14 @@ export interface Project {
 
 export const projects: Project[] = [
   {
-    title: "Split-it-Wise",
+    title: "Agent Output Guardrails",
     description:
-      "Group expense splitter built for my hostel floor. Real users, real splits.",
-    githubLink: "https://github.com/aashu2006/split-it-wise",
-    liveLink: "https://split-it-wise.vercel.app",
-    techStack: ["Next.js", "Firebase", "TailwindCSS", "TypeScript"],
-    image: "/projects/split-it-wise.png",
+      "A Python library that checks AI replies before users see them. It redacts 11 types of personal data by default, validates JSON and can flag unsupported claims.",
+    githubLink: "https://github.com/aashu2006/agent-output-guardrails",
+    pypiLink: "https://pypi.org/project/agent-output-guardrails/",
+    liveLink: "https://agent-output-guardrails.streamlit.app/",
+    techStack: ["Python", "Pydantic", "FastAPI", "Streamlit"],
+    image: "/projects/agent-output-guardrails.png",
   },
   {
     title: "Dune",
@@ -39,12 +41,13 @@ export const projects: Project[] = [
     image: "/projects/dune.jpg",
   },
   {
-    title: "DocRAG",
+    title: "Split-it-Wise",
     description:
-      "Question answering over technical PDFs. Hybrid BM25 and vector retrieval, with every answer cited back to the page it came from.",
-    githubLink: "https://github.com/aashu2006/docrag",
-    techStack: ["Python", "Streamlit", "ChromaDB", "Gemini"],
-    image: "/projects/docrag.png",
+      "I built this for my hostel floor so we could split shared expenses and see who owes whom.",
+    githubLink: "https://github.com/aashu2006/split-it-wise",
+    liveLink: "https://split-it-wise.vercel.app",
+    techStack: ["Next.js", "Firebase", "TailwindCSS", "TypeScript"],
+    image: "/projects/split-it-wise.png",
   },
   {
     title: "Paro Studio",

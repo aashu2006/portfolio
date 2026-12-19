@@ -213,31 +213,28 @@ h1 {
    tracks the type size and needs no separate mobile value, plus the 20px body
    padding in both cases. */
 h1.masthead {
+  width: fit-content;
   margin-top: 0.5em;
+  margin-bottom: 8px;
 }
 
-/* ---------------------------------------------------------------
-   Social marks
-   Two bare logos under the masthead, in place of the three-line
-   list of raw URLs the intro used to carry. No borders and no
-   labels: at this size the marks are recognisable on their own,
-   and boxing them would compete with the serif name above.
-   --------------------------------------------------------------- */
-/* The social marks' row under the masthead. */
-.intro-meta {
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 10px 18px;
-  margin: 0 0 26px;
+@media (hover: hover) {
+  h1.masthead {
+    color: var(--page);
+    -webkit-text-fill-color: currentColor;
+    transition: color 220ms ease;
+  }
+
+  h1.masthead:hover {
+    color: var(--ink-strong);
+  }
 }
 
+/* Keep the hit areas larger than the marks and align the first mark with the name. */
 .socials {
   display: flex;
-  align-items: center;
-  gap: 18px;
   list-style: none;
-  margin: 0;
+  margin: 0 0 20px -8px;
   padding: 0;
 }
 
@@ -248,7 +245,10 @@ h1.masthead {
 /* Undoes the global link rule, which would otherwise put an underline beneath
    each glyph and paint it link-blue. */
 .socials a {
-  display: inline-flex;
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
   color: var(--head-3);
   text-decoration: none;
   transition: color 0.18s, transform 0.18s;
@@ -265,17 +265,18 @@ h1.masthead {
 
 .socials a:focus-visible {
   outline: 2px solid var(--accent);
-  outline-offset: 4px;
+  outline-offset: -1px;
   border-radius: 3px;
 }
 
 .socials svg {
   display: block;
-  width: 26px;
-  height: 26px;
+  width: 20px;
+  height: 20px;
 }
 
 @media (prefers-reduced-motion: reduce) {
+  h1.masthead,
   .socials a {
     transition: none;
   }
@@ -739,7 +740,10 @@ h3 a:hover {
   height: auto;
   aspect-ratio: 16 / 9;
   object-fit: cover;
-  border-bottom: 1px solid var(--line);
+  box-sizing: border-box;
+  border: 8px solid var(--chip);
+  outline: 1px solid var(--line);
+  outline-offset: -8px;
 }
 
 .card-body {
@@ -786,6 +790,7 @@ h3 a:hover {
   align-items: center;
   gap: 12px;
   flex: none;
+  font-size: 13px;
 }
 
 /* Icons are links, so they inherit the bold underlined link rule and its

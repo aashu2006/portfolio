@@ -1,6 +1,6 @@
 import { Fragment } from "react";
 import Image from "next/image";
-import { ossWork } from "@/lib/oss-data";
+import { jobs, type WorkEntry } from "@/lib/oss-data";
 import { projects } from "@/lib/projects-data";
 import Link from "next/link";
 import { getPosts } from "@/lib/posts";
@@ -12,7 +12,7 @@ import { ThemeToggle } from "@/components/theme-toggle";
 import {
   GitHubIcon,
   GlobeIcon,
-  LinkedInIcon,
+  GmailIcon,
   XIcon,
   YouTubeIcon,
 } from "@/components/icons";
@@ -48,26 +48,11 @@ const toolkit = [
   { label: "Graphics/GPU", items: ["WebGL", "WebGPU", "GLSL/WGSL"] },
 ];
 
-/**
- * Just the marks, no labels. YouTube and my address are left out because
- * the bio and the Get in Touch section already link them, and a second copy in
- * the header earns nothing.
- *
- * The resume is deliberately NOT here. It sits in Get in Touch instead, so it
- * is found by someone who read far enough to want it rather than offered to
- * every passing visitor. Do not promote it back to the masthead.
- *
- * Icons for YouTube and Mail are still in components/icons.tsx if either is
- * ever wanted back.
- */
+const email = "akshatp439@gmail.com";
 const socials = [
   { label: "GitHub", href: "https://github.com/aashu2006", Icon: GitHubIcon },
-  {
-    label: "LinkedIn",
-    href: "https://www.linkedin.com/in/akshatpatil107/",
-    Icon: LinkedInIcon,
-  },
   { label: "X", href: "https://x.com/softaspause", Icon: XIcon },
+  { label: "Email Akshat", href: `mailto:${email}`, Icon: GmailIcon },
 ];
 
 /** Spread onto every link that leaves the site so it opens in a new tab. */
@@ -75,9 +60,10 @@ const external = { target: "_blank", rel: "noopener noreferrer" } as const;
 
 const currently = [
   "full stack developer intern at StayIn",
-  "profiling shapes & colors performance as p5.js Developer in Residence for the 2.6 release",
+  "going deeper into machine learning, especially how to evaluate LLM responses",
+  "maintaining Agent Output Guardrails, a Python library for checking AI replies",
+  "profiling shape and color performance for p5.js 2.6",
   "building Paro Studio: premium design prompts, see the image, copy the prompt",
-  "going deeper on LLMs, machine learning and the engineering around AI systems",
 ];
 
 export default async function HomePage() {
@@ -90,24 +76,24 @@ export default async function HomePage() {
 
       <h1 className="masthead">akshat patil</h1>
 
-      <div className="intro-meta">
-        <ul className="socials">
-          {socials.map(({ label, href, Icon }) => (
-            <li key={label}>
-              {/* No visible text, so the accessible name has to come from the
-                  label rather than from the contents. */}
-              <a href={href} aria-label={label} {...external}>
-                <Icon />
-              </a>
-            </li>
-          ))}
-        </ul>
-      </div>
+      <ul className="socials">
+        {socials.map(({ label, href, Icon }) => (
+          <li key={label}>
+            <a
+              href={href}
+              aria-label={label}
+              {...(href.startsWith("https:") ? external : {})}
+            >
+              <Icon />
+            </a>
+          </li>
+        ))}
+      </ul>
 
       <p>
         <strong>Hello! </strong> I&apos;m a CS undergrad from Indore, studying
-        in Bengaluru. Open-source contributor and graphics tinkerer, now going
-        deeper into machine learning and AI systems.
+        in Bengaluru. I&apos;m curious about how people build and run businesses.
+        I&apos;m currently diving deeper into machine learning and AI systems.
       </p>
 
       <h2 id="bio">Bio</h2>
@@ -134,53 +120,16 @@ export default async function HomePage() {
             <a href="https://stayin.co.in/" {...external}>
               StayIn
             </a>{" "}
-            and I&apos;m going deeper into <strong>LLMs</strong>{" "}
-            and AI systems, aiming to work as an AI
-            engineer. Since 2025 I&apos;ve worked on{" "}
-            <a href="https://github.com/processing/p5.js" {...external}>
-              p5.js
-            </a>{" "}
-            at the <strong>Processing Foundation</strong>, where I built the
-            WebGPU instancing API for p5.strands that shipped in p5.js 2.4.
-            I&apos;m now an org member, a 2026 Processing Foundation software
-            grantee, and Developer in Residence for the 2.6 release, working on
-            shapes and colors performance. I also maintain{" "}
-            <a href="https://parostudios.in" {...external}>
-              Paro Studio
-            </a>
-            , which is part of Mintlify&apos;s open source program, and
-            I&apos;m in Anthropic&apos;s Claude for Open Source program.
+            and I&apos;m working toward becoming an AI engineer.
           </p>
 
           <p>
-            Along the way I&apos;ve also contributed to{" "}
-            <a href="https://github.com/kubestellar/kubestellar" {...external}>
-              KubeStellar
-            </a>
-            ,{" "}
-            <a href="https://github.com/hiero-ledger" {...external}>
-              Hiero
-            </a>
-            , the{" "}
-            <a href="https://github.com/riscv/riscv-unified-db" {...external}>
-              RISC-V Unified DB
-            </a>
-            ,{" "}
-            <a href="https://github.com/Nano-Collective/nanocoder" {...external}>
-              NanoCoder
-            </a>{" "}
-            and{" "}
-            <a href="https://github.com/GreedyBear-Project/GreedyBear" {...external}>
-              GreedyBear
-            </a>{" "}
-            (Honeynet).
+            When I try a new product, I like to figure out who it helps,
+            why people keep using it and what makes it worth paying for.
           </p>
 
           <p>
-            My interests sit where graphics programming, systems work, and machine
-            learning overlap: rendering pipelines, the plumbing that makes them
-            fast, and the models that are starting to sit on top of both. Alongside
-            the code I make videos on{" "}
+            I make videos on{" "}
             <a
               className="yt-pill"
               href="https://www.youtube.com/@softaspause"
@@ -209,31 +158,7 @@ export default async function HomePage() {
 
       <h2 id="work">Work</h2>
 
-      {ossWork.map((work) => (
-        <div key={work.project}>
-          <h3>
-            <a href={work.link} {...external}>
-              {work.org ? `${work.project} / ${work.org}` : work.project}
-            </a>
-          </h3>
-          <p className="meta">
-            {work.role} &middot; {work.period}
-          </p>
-          <p>{work.description}</p>
-          {/* Only the p5.js entry: the demo is evidence for that specific
-              claim, not decoration for the section. */}
-          {work.project === "p5.js" && <InstancingDemo />}
-          {work.tags.length > 0 && (
-            <div className="chips">
-              {work.tags.map((tag) => (
-                <span className="a" key={tag}>
-                  {tag}
-                </span>
-              ))}
-            </div>
-          )}
-        </div>
-      ))}
+      {jobs.map((work) => <Work key={work.project} work={work} />)}
 
       <h2 id="projects">Projects</h2>
 
@@ -271,9 +196,16 @@ export default async function HomePage() {
                     </span>
                   ))}
                 </div>
-                {/* Icon-only links, so each needs a label of its own: the
-                    project name is in a sibling heading, not in the link. */}
                 <span className="card-links">
+                  {project.pypiLink && (
+                    <a
+                      href={project.pypiLink}
+                      aria-label={`${project.title} on PyPI`}
+                      {...external}
+                    >
+                      PyPI
+                    </a>
+                  )}
                   {project.liveLink && (
                     <a
                       href={project.liveLink}
@@ -329,19 +261,43 @@ export default async function HomePage() {
       <h2 id="contact">Get in Touch</h2>
 
       <p>
-        Write to me about open source, graphics, or anything you are building.
+        Write to me about machine learning, business, or anything you’re building.
         Send a message below and it lands in my inbox. If you would rather not
         use a form, mail{" "}
-        <a href="mailto:akshatp439@gmail.com">akshatp439@gmail.com</a> directly. My{" "}
-        <a href="/resume.pdf" {...external}>
-          resume is here as a PDF
-        </a>{" "}
-        if you need it.
+        <a href={`mailto:${email}`}>{email}</a> directly.
       </p>
 
       <ContactForm />
 
-      <p className="updated">Last updated: November 2026</p>
+      <p className="updated">Last updated: December 2026</p>
     </>
+  );
+}
+
+function Work({ work }: { work: WorkEntry }) {
+  return (
+    <div>
+      <h3>
+        <a href={work.link} {...external}>
+          {work.org ? `${work.project} / ${work.org}` : work.project}
+        </a>
+      </h3>
+      <p className="meta">
+        {work.role} &middot; {work.period}
+      </p>
+      <p>{work.description}</p>
+      {/* Only the p5.js entry: the demo is evidence for that specific
+          claim, not decoration for the section. */}
+      {work.project === "p5.js" && <InstancingDemo />}
+      {work.tags.length > 0 && (
+        <div className="chips">
+          {work.tags.map((tag) => (
+            <span className="a" key={tag}>
+              {tag}
+            </span>
+          ))}
+        </div>
+      )}
+    </div>
   );
 }
