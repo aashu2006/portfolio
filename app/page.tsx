@@ -115,17 +115,20 @@ export default async function HomePage() {
         <div className="bio-text">
           <p>
             I&apos;m 20 and from Indore, now a sophomore studying computer
-            science in Bengaluru and graduating in 2029. I work as a full stack
+            science in Bengaluru and graduating in 2029. I work as a full-stack
             developer intern at{" "}
             <a href="https://stayin.co.in/" {...external}>
               StayIn
             </a>{" "}
-            and I&apos;m working toward becoming an AI engineer.
+            and as a Developer in Residence for{" "}
+            <a href="https://github.com/processing/p5.js" {...external}>
+              p5.js
+            </a>{" "}
+            at the Processing Foundation.
           </p>
 
           <p>
-            When I try a new product, I like to figure out who it helps,
-            why people keep using it and what makes it worth paying for.
+            Lately, I&apos;ve been reading more about business and entrepreneurship.
           </p>
 
           <p>
@@ -138,7 +141,7 @@ export default async function HomePage() {
               <YouTubeIcon />
               YouTube
             </a>{" "}
-            about what I&apos;m learning as I learn it.
+            just for fun.
           </p>
 
           <p>
